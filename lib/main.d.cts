@@ -1,6 +1,5 @@
+/// <reference path="../../typings/thenable.d.ts" />
 import { AutoLanguageClient, LanguageServerProcess } from "atom-languageclient";
-import "atom";
-//#region node_modules/vscode-languageserver-types/lib/umd/main.d.ts
 /**
  * A tagging type for string properties that are actually document URIs.
  */
@@ -20,6 +19,49 @@ declare type uinteger = number;
 declare namespace uinteger {
   const MIN_VALUE = 0;
   const MAX_VALUE = 2147483647;
+}
+/**
+ * Defines a decimal number. Since decimal numbers are very
+ * rare in the language server specification we denote the
+ * exact range with every decimal using the mathematics
+ * interval notations (e.g. [0, 1] denotes all decimals d with
+ * 0 <= d <= 1.
+ */
+declare type decimal = number;
+/**
+ * Represents a color in RGBA space.
+ */
+interface Color {
+  /**
+   * The red component of this color in the range [0-1].
+   */
+  readonly red: decimal;
+  /**
+   * The green component of this color in the range [0-1].
+   */
+  readonly green: decimal;
+  /**
+   * The blue component of this color in the range [0-1].
+   */
+  readonly blue: decimal;
+  /**
+   * The alpha component of this color in the range [0-1].
+   */
+  readonly alpha: decimal;
+}
+/**
+ * The Color namespace provides helper functions to work with
+ * [Color](#Color) literals.
+ */
+declare namespace Color {
+  /**
+   * Creates a new Color literal.
+   */
+  function create(red: decimal, green: decimal, blue: decimal, alpha: decimal): Color;
+  /**
+   * Checks whether the given literal conforms to the [Color](#Color) interface.
+   */
+  function is(value: any): value is Color;
 }
 /**
  * The diagnostic tags.
@@ -261,11 +303,7 @@ declare namespace CodeActionKind {
    */
   const SourceFixAll: CodeActionKind;
 }
-//#endregion
-//#region node_modules/vscode-jsonrpc/lib/common/connection.d.ts
 declare type ProgressToken = number | string;
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.implementation.d.ts
 /**
  * @since 3.6.0
  */
@@ -283,8 +321,6 @@ interface ImplementationClientCapabilities {
    */
   linkSupport?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.typeDefinition.d.ts
 /**
  * Since 3.6.0
  */
@@ -302,8 +338,6 @@ interface TypeDefinitionClientCapabilities {
    */
   linkSupport?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.workspaceFolders.d.ts
 interface WorkspaceFoldersClientCapabilities {
   /**
    * The workspace client capabilities
@@ -328,8 +362,6 @@ interface WorkspaceFolder {
    */
   name: string;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.configuration.d.ts
 interface ConfigurationClientCapabilities {
   /**
    * The workspace client capabilities
@@ -343,8 +375,6 @@ interface ConfigurationClientCapabilities {
     configuration?: boolean;
   };
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.colorProvider.d.ts
 interface DocumentColorClientCapabilities {
   /**
    * Whether implementation supports dynamic registration. If this is set to `true`
@@ -353,8 +383,6 @@ interface DocumentColorClientCapabilities {
    */
   dynamicRegistration?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.foldingRange.d.ts
 interface FoldingRangeClientCapabilities {
   /**
    * Whether implementation supports dynamic registration for folding range providers. If this is set to `true`
@@ -373,8 +401,6 @@ interface FoldingRangeClientCapabilities {
    */
   lineFoldingOnly?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.declaration.d.ts
 /**
  * @since 3.14.0
  */
@@ -390,8 +416,6 @@ interface DeclarationClientCapabilities {
    */
   linkSupport?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.selectionRange.d.ts
 interface SelectionRangeClientCapabilities {
   /**
    * Whether implementation supports dynamic registration for selection range providers. If this is set to `true`
@@ -400,8 +424,6 @@ interface SelectionRangeClientCapabilities {
    */
   dynamicRegistration?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.progress.d.ts
 interface WorkDoneProgressClientCapabilities {
   /**
    * Window specific client capabilities.
@@ -416,8 +438,6 @@ interface WorkDoneProgressClientCapabilities {
     workDoneProgress?: boolean;
   };
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.callHierarchy.d.ts
 /**
  * @since 3.16.0
  */
@@ -429,8 +449,6 @@ interface CallHierarchyClientCapabilities {
    */
   dynamicRegistration?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.semanticTokens.d.ts
 declare namespace TokenFormat {
   const Relative: 'relative';
 }
@@ -506,8 +524,6 @@ interface SemanticTokensWorkspaceClientCapabilities {
    */
   refreshSupport?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.showDocument.d.ts
 /**
  * Client capabilities for the show document request.
  *
@@ -520,8 +536,6 @@ interface ShowDocumentClientCapabilities {
    */
   support: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.linkedEditingRange.d.ts
 /**
  * Client capabilities for the linked editing range request.
  *
@@ -535,8 +549,6 @@ interface LinkedEditingRangeClientCapabilities {
    */
   dynamicRegistration?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.fileOperations.d.ts
 /**
  * Capabilities relating to events from file operations by the user in the client.
  *
@@ -575,8 +587,6 @@ interface FileOperationClientCapabilities {
    */
   willDelete?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.moniker.d.ts
 /**
  * Client capabilities specific to the moniker request.
  *
@@ -590,8 +600,6 @@ interface MonikerClientCapabilities {
    */
   dynamicRegistration?: boolean;
 }
-//#endregion
-//#region node_modules/vscode-languageserver-protocol/lib/common/protocol.d.ts
 /**
  * The kind of resource operations supported by the client.
  */
@@ -1527,8 +1535,6 @@ interface WorkspaceEditClientCapabilities {
     groupsOnLabel?: boolean;
   };
 }
-//#endregion
-//#region src/build/output.d.ts
 /**
  * The `console-panel` service, as provided by the `console` package. Its types
  * are not published, so the shape used here is declared rather than imported.
@@ -1542,8 +1548,6 @@ type ConsolePanel = {
   warn(...message: unknown[]): void;
   error(...message: unknown[]): void;
 };
-//#endregion
-//#region src/config.d.ts
 type Configuration = {
   serverPath?: string;
   makensis?: {
@@ -1561,8 +1565,6 @@ type Configuration = {
     trimEmptyLines?: boolean;
   };
 };
-//#endregion
-//#region src/client.d.ts
 declare class NSISLanguageClient extends AutoLanguageClient {
   private commands;
   activate(): void;
@@ -1604,8 +1606,6 @@ declare class NSISLanguageClient extends AutoLanguageClient {
   };
   startServerProcess(projectPath: string): Promise<LanguageServerProcess>;
 }
-//#endregion
-//#region src/main.d.ts
 declare const _default: NSISLanguageClient & {
   config: {
     serverPath: {

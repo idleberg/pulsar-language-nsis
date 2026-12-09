@@ -1,3 +1,7 @@
+# v12.0.3 [#](https://github.com/idleberg/pulsar-language-nsis/releases/tag/v12.0.3)
+
+- build v12.0.2
+
 # v12.0.2 [#](https://github.com/idleberg/pulsar-language-nsis/releases/tag/v12.0.2)
 
 - bump `nsis-lsp` to v0.5.11
